@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Saathi — Smart Scam &amp; Phishing Detector</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/shield-lens.svg', v=4) }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=4) }}" />
+</head>
+<body>
+  <!-- Max-Level Ambient Cyber Motion Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <canvas id="security-bg-canvas"></canvas>
+    <div class="bg-grid-plane"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+  </div>
+
+  <!-- Clean Enterprise Top Navigation -->
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <img
+          src="{{ url_for('static', filename='images/shield-lens.svg', v=4) }}"
+          alt="Cyber Saathi Shield-Lens emblem"
+          class="nav-logo"
+          width="36"
+          height="36"
+        />
+        <span class="nav-brand-name">Cyber Saathi</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#scanner-section">Scanner</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#safety-checks">5 Checks</a>
+        <a href="#history-section">History</a>
+        <a href="#team-section">Team</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="mentor-pill" aria-label="Project Mentor">
+          <span class="mentor-dot" aria-hidden="true"></span>
+          <span>Mentor: <strong>Mary Stella</strong></span>
+        </div>
+        <a href="#scanner-section" class="nav-cta">Scan Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-shell" id="top">
+    <!-- Hero Section (Clean, Centered, Uncluttered) -->
+    <header class="hero-section reveal-on-scroll" role="banner">
+      <div class="hero-badge">
+        <span class="badge-chip">Live</span>
+        <span>Plain-English Scam &amp; Phishing Defense</span>
+      </div>
+
+      <h1 class="hero-title">
+        Smart Scam &amp; Phishing <span class="gradient-text">Protection</span><br />
+        for Students &amp; Families
+      </h1>
+
+      <p class="hero-subtitle">
+        Many everyday users cannot easily tell real messages or websites apart from scams.
+        Paste any suspicious link or message to get a calm, jargon-free safety verdict in seconds.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#scanner-section" class="btn-hero-primary">Check a Link or Message</a>
+        <button type="button" class="btn-hero-ghost" id="hero-demo-btn">
+          Try Live Scam Demo <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Luminous Animated Cyber Wave + Floating Telemetry Ribbons -->
+      <div class="hero-visual-stage" aria-hidden="true">
+        <svg class="hero-wave-svg" viewBox="0 0 1200 220" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0" />
+              <stop offset="30%" stop-color="#3b82f6" stop-opacity="0.75" />
+              <stop offset="65%" stop-color="#22d3ee" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6366f1" stop-opacity="0" />
+              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="wave-path wave-1" d="M0,145 C220,40 420,210 640,110 C860,10 1020,175 1200,90" stroke="url(#waveGrad1)" stroke-width="3.5" />
+          <path class="wave-path wave-2" d="M0,170 C260,95 480,195 720,125 C940,60 1080,150 1200,115" stroke="url(#waveGrad2)" stroke-width="2" />
+          <path class="wave-path wave-3" d="M0,115 C300,185 520,35 780,140 C980,200 1100,80 1200,130" stroke="url(#waveGrad1)" stroke-width="1.5" opacity="0.55" />
+        </svg>
+
+        <div class="floating-pill float-pill-1">
+          <span class="pill-dot green"></span>
+          <span>URL &amp; Brand Lookalike Check</span>
+        </div>
+        <div class="floating-pill float-pill-2">
+          <span class="pill-dot cyan"></span>
+          <span>OTP / UPI Trap Detection</span>
+        </div>
+        <div class="floating-pill float-pill-3">
+          <span class="pill-dot blue"></span>
+          <span>0–100 Plain-English Score</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Scanner Command Deck (Floating 2-Column Layout) -->
+      <section class="scanner-section" id="scanner-section" aria-labelledby="scanner-heading">
+        <div class="card analyzer-card float-col-a reveal-on-scroll">
+          <div class="card-header-row">
+            <div>
+              <span class="section-eyebrow">Interactive Analyzer</span>
+              <h2 id="scanner-heading">Check a Link or Message</h2>
+              <p class="muted-text">Calm, private, and free of technical jargon.</p>
+            </div>
+            <div class="mode-tabs" role="tablist" aria-label="Input mode">
+              <button type="button" class="mode-tab active" data-mode="both" role="tab" aria-selected="true">Link + Message</button>
+              <button type="button" class="mode-tab" data-mode="url" role="tab" aria-selected="false">Link Only</button>
+              <button type="button" class="mode-tab" data-mode="message" role="tab" aria-selected="false">Message Only</button>
+            </div>
+          </div>
+
+          <!-- One-click Demo Presets -->
+          <div class="presets-bar" aria-label="Sample test presets">
+            <span class="presets-label">One-click samples:</span>
+            <button type="button" class="preset-btn preset-high" data-preset="high" title="Shortcut: Alt+1">
+              <img src="{{ url_for('static', filename='images/preset-bank.svg', v=4) }}" alt="Bank and OTP trap icon" class="preset-icon" width="18" height="18" />
+              High Risk Bank/OTP Scam <kbd>Alt+1</kbd>
+            </button>
+            <button type="button" class="preset-btn preset-medium" data-preset="medium" title="Shortcut: Alt+2">
+              <img src="{{ url_for('static', filename='images/preset-gift.svg', v=4) }}" alt="Fake gift or reward icon" class="preset-icon" width="18" height="18" />
+              Medium Risk Fake Gift Link <kbd>Alt+2</kbd>
+            </button>
+            <button type="button" class="preset-btn preset-low" data-preset="low" title="Shortcut: Alt+3">
+              <img src="{{ url_for('static', filename='images/preset-safe.svg', v=4) }}" alt="Safe verified link icon" class="preset-icon" width="18" height="18" />
+              Low Risk Safe Website <kbd>Alt+3</kbd>
+            </button>
+          </div>
+
+          <form id="analyzer-form" novalidate>
+            <div class="input-group" id="url-group">
+              <label for="url-input">Website Link (URL)</label>
+              <input
+                type="text"
+                id="url-input"
+                name="url"
+                placeholder="e.g., http://sbi-kyc-update.xyz/verify or https://wikipedia.org"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="input-group" id="message-group">
+              <label for="message-input">SMS, WhatsApp, or Email Message</label>
+              <textarea
+                id="message-input"
+                name="message"
+                rows="4"
+                placeholder="Paste the message text you received here..."
+              ></textarea>
+            </div>
+
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+
+            <div class="action-row">
+              <div class="shortcut-hints" aria-label="Keyboard shortcuts">
+                <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to scan</span>
+                <span><kbd>Esc</kbd> to clear</span>
+              </div>
+              <div class="action-buttons">
+                <button type="button" id="clear-btn" class="btn-secondary">Clear</button>
+                <button type="submit" id="analyze-btn" class="btn-primary">Analyze Now</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Result Card (Floating Column B) -->
+        <div class="card result-card float-col-b reveal-on-scroll" id="result-card" aria-live="polite">
+          <!-- Idle State -->
+          <div id="result-idle" class="result-idle">
+            <div class="idle-orb-wrap">
+              <img
+                src="{{ url_for('static', filename='images/shield-lens.svg', v=4) }}"
+                alt="Ready to scan shield icon"
+                class="idle-icon"
+                width="64"
+                height="64"
+              />
+            </div>
+            <h3>Ready to Protect You</h3>
+            <p>
+              Paste a link or message on the left—or click any sample button—to see its
+              Risk Score, Scam Tactic, Plain-English Red Flags, and Safe Next Steps.
+            </p>
+            <div class="idle-mini-bars" aria-hidden="true">
+              <span style="--h: 35%"></span>
+              <span style="--h: 62%"></span>
+              <span style="--h: 48%"></span>
+              <span style="--h: 88%" class="bar-accent"></span>
+              <span style="--h: 55%"></span>
+              <span style="--h: 40%"></span>
+            </div>
+          </div>
+
+          <!-- Scanning Animation (~0.8s) -->
+          <div id="result-scanning" class="result-scanning" hidden>
+            <div class="scan-ring" aria-hidden="true">
+              <div class="scan-pulse"></div>
+            </div>
+            <h3>Scanning for Scam Clues...</h3>
+            <p id="scan-status-text" class="scan-status-text">Inspecting web address and message wording...</p>
+          </div>
+
+          <!-- Result Display -->
+          <div id="result-content" class="result-content" hidden>
+            <div class="result-top">
+              <div class="score-widget" aria-label="Risk score out of 100">
+                <svg class="score-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="score-ring-bg" cx="60" cy="60" r="50" />
+                  <circle class="score-ring-fill" id="score-ring-fill" cx="60" cy="60" r="50" />
+                </svg>
+                <div class="score-center">
+                  <span id="score-number" class="score-number">0</span>
+                  <span class="score-max">/ 100</span>
+                </div>
+              </div>
+
+              <div class="result-summary">
+                <div class="badge-row">
+                  <span id="risk-badge" class="risk-badge">Low Risk</span>
+                  <span id="tactic-badge" class="tactic-badge">No Clear Scam Signs</span>
+                </div>
+                <h3 id="result-headline">This looks safe to use</h3>
+                <p id="result-subline" class="muted-text"></p>
+              </div>
+            </div>
+
+            <div class="result-panels">
+              <div class="panel-box">
+                <h4>Plain-English Red Flags</h4>
+                <ul id="red-flags-list" class="bullet-list red-flag-list"></ul>
+              </div>
+
+              <div class="panel-box safe-box">
+                <h4>What To Do Next</h4>
+                <ul id="next-steps-list" class="bullet-list next-steps-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Hub-and-Spoke Infographic: How Cyber Saathi Works -->
+      <section class="infographic-section reveal-on-scroll" id="how-it-works" aria-labelledby="how-heading">
+        <div class="section-centered-head">
+          <span class="section-eyebrow">Detection Architecture</span>
+          <h2 id="how-heading">How Cyber Saathi Works (In Simple Terms)</h2>
+          <p class="muted-text">Four calm, transparent stages turn confusing links into clear safety guidance.</p>
+        </div>
+
+        <div class="hub-infographic">
+          <!-- Left Floating Flow Columns -->
+          <div class="hub-column">
+            <article class="step-card float-card-1">
+              <div class="step-card-top">
+                <img src="{{ url_for('static', filename='images/step-paste.svg', v=4) }}" alt="Step 1: Paste or check link or message" width="42" height="42" />
+                <span class="step-num">Step 01</span>
+              </div>
+              <h3>Paste / Check</h3>
+              <p>Drop in any suspicious link, SMS, WhatsApp forward, or email text.</p>
+            </article>
+
+            <article class="step-card float-card-2">
+              <div class="step-card-top">
+                <img src="{{ url_for('static', filename='images/step-scan.svg', v=4) }}" alt="Step 2: Scan web address and wording clues" width="42" height="42" />
+                <span class="step-num">Step 02</span>
+              </div>
+              <h3>Scan Clues</h3>
+              <p>Checks web addresses, lookalike brand names, UPI traps, and urgent wording.</p>
+            </article>
+          </div>
+
+          <!-- Center Glowing Core (Inspired by Enterprise Ecosystem Hub) -->
+          <div class="hub-core-wrap" aria-hidden="true">
+            <svg class="hub-connectors" viewBox="0 0 260 220" fill="none">
+              <path class="connector-line" d="M0,50 C70,50 85,110 130,110" />
+              <path class="connector-line" d="M0,170 C70,170 85,110 130,110" />
+              <path class="connector-line" d="M260,50 C190,50 175,110 130,110" />
+              <path class="connector-line" d="M260,170 C190,170 175,110 130,110" />
+            </svg>
+            <div class="hub-core-ring">
+              <div class="hub-core-inner">
+                <img
+                  src="{{ url_for('static', filename='images/shield-lens.svg', v=4) }}"
+                  alt=""
+                  width="46"
+                  height="46"
+                />
+                <span>Cyber Saathi<br />Engine</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Floating Flow Columns -->
+          <div class="hub-column">
+            <article class="step-card float-card-3">
+              <div class="step-card-top">
+                <img src="{{ url_for('static', filename='images/step-spot.svg', v=4) }}" alt="Step 3: Spot common scam tricks" width="42" height="42" />
+                <span class="step-num">Step 03</span>
+              </div>
+              <h3>Spot Tricks</h3>
+              <p>Identifies the exact scam tactic—like fear warnings, fake gifts, or OTP traps.</p>
+            </article>
+
+            <article class="step-card float-card-4">
+              <div class="step-card-top">
+                <img src="{{ url_for('static', filename='images/step-safe.svg', v=4) }}" alt="Step 4: Follow calm, safe next steps" width="42" height="42" />
+                <span class="step-num">Step 04</span>
+              </div>
+              <h3>Safe Next Steps</h3>
+              <p>Delivers calm, practical actions to protect yourself and your family.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Checks Before You Click (Strategic Capabilities Grid Style) -->
+      <section class="card checklist-section reveal-on-scroll" id="safety-checks" aria-labelledby="checklist-heading">
+        <div class="section-centered-head">
+          <span class="section-eyebrow">Everyday Safety Habits</span>
+          <h2 id="checklist-heading">5 Checks Before You Click</h2>
+          <p class="muted-text">Interactive habit checklist for students, parents, and elders.</p>
+        </div>
+        <div class="checklist-grid">
+          <label class="check-item float-subtle-1">
+            <input type="checkbox" />
+            <img src="{{ url_for('static', filename='images/check-spelling.svg', v=4) }}" alt="Check sender spelling icon" width="36" height="36" />
+            <span><strong>1. Check the sender &amp; spelling:</strong> Scammers swap letters (like <code>paypa1</code> or <code>sbi-kyc.xyz</code>).</span>
+          </label>
+          <label class="check-item float-subtle-2">
+            <input type="checkbox" />
+            <img src="{{ url_for('static', filename='images/check-urgency.svg', v=4) }}" alt="Pause on urgent threats icon" width="36" height="36" />
+            <span><strong>2. Pause on urgent threats:</strong> "Account blocked in 2 hours" is designed to make you panic.</span>
+          </label>
+          <label class="check-item float-subtle-3">
+            <input type="checkbox" />
+            <img src="{{ url_for('static', filename='images/check-otp.svg', v=4) }}" alt="Guard OTP and PIN icon" width="36" height="36" />
+            <span><strong>3. Guard your OTP, PIN &amp; CVV:</strong> No real bank, courier, or college ever asks for these by link.</span>
+          </label>
+          <label class="check-item float-subtle-1">
+            <input type="checkbox" />
+            <img src="{{ url_for('static', filename='images/check-prize.svg', v=4) }}" alt="Question surprise prizes icon" width="36" height="36" />
+            <span><strong>4. Question surprise prizes:</strong> Unexpected cashback, lotteries, or free gifts are almost always bait.</span>
+          </label>
+          <label class="check-item float-subtle-2">
+            <input type="checkbox" />
+            <img src="{{ url_for('static', filename='images/check-app.svg', v=4) }}" alt="Open official app directly icon" width="36" height="36" />
+            <span><strong>5. Open the official app yourself:</strong> Instead of tapping a message link, open your bank or service app directly.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Recent Scans Session History -->
+      <section class="card history-section reveal-on-scroll" id="history-section" aria-labelledby="history-heading">
+        <div class="section-header-inline">
+          <div>
+            <span class="section-eyebrow">Session Log</span>
+            <h2 id="history-heading">Recent Scans (This Session)</h2>
+            <p class="muted-text">Quickly review links and messages you checked earlier.</p>
+          </div>
+          <div class="history-actions">
+            <button type="button" id="refresh-history-btn" class="btn-secondary btn-small">Refresh</button>
+            <button type="button" id="clear-history-btn" class="btn-secondary btn-small">Clear History</button>
+          </div>
+        </div>
+        <div id="history-empty" class="history-empty">No scans yet. Run a check above to see it here.</div>
+        <ul id="history-list" class="history-list" aria-label="Recent scan history"></ul>
+      </section>
+    </main>
+
+    <!-- Team Credits & Mentor Footer -->
+    <footer class="card team-footer reveal-on-scroll" id="team-section" role="contentinfo">
+      <div class="team-header">
+        <div>
+          <span class="section-eyebrow">Built With Care</span>
+          <h2>Cyber Saathi Team</h2>
+        </div>
+        <p class="muted-text">Guided by <strong>Project Mentor: Mary Stella</strong></p>
+      </div>
+      <div class="team-grid">
+        <div class="team-member float-subtle-1">
+          <strong>Trisha</strong>
+          <span>AI &amp; App Logic Lead</span>
+        </div>
+        <div class="team-member float-subtle-2">
+          <strong>Harith</strong>
+          <span>UI/UX &amp; Media Lead</span>
+        </div>
+        <div class="team-member float-subtle-3">
+          <strong>Rahul</strong>
+          <span>Scam Research &amp; Rules Lead</span>
+        </div>
+        <div class="team-member float-subtle-1">
+          <strong>Venya</strong>
+          <span>Testing, Content &amp; Documentation</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js', v=4) }}"></script>
+</body>
+</html>

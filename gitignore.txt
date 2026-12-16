@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables & local databases
+.env
+.env.*
+scans.db
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
